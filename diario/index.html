@@ -231,7 +231,7 @@ const isoWeek=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+4-(d.get
 const cap=s=>s.split('-').map(x=>x[0].toUpperCase()+x.slice(1)).join('-');
 const ts=b=>b.createdAt?.seconds??9e12;
 
-let fcasa='',uid=null,bets=[],casas=[...DEFAULT_CASAS],tab='home',rg='all',flt='all',nMonths=2,editing=null,qId=null,fres='PENDENTE',unsubs=[],cL,cM;
+let multiA=false,fcasa='',uid=null,bets=[],casas=[...DEFAULT_CASAS],tab='home',rg='all',flt='all',nMonths=2,editing=null,qId=null,fres='PENDENTE',unsubs=[],cL,cM;
 const active=()=>bets.filter(b=>!b.arquivo);
 const betsCol=()=>db.collection('users').doc(uid).collection('bets');
 const casasDoc=()=>db.collection('users').doc(uid).collection('settings').doc('casas');
@@ -264,7 +264,7 @@ function rHome(){
 function betCard(b){
   const stt={GREEN:['Ganha','g'],RED:['Perdida','r'],VOID:['Anulada','v']}[b.res]||['Pendente','p'],x=luc(b);
   const tm=b.createdAt?new Date(b.createdAt.seconds*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
-  return`<div class="bc" data-edit="${esc(b.id)}"><div class="bb"><div class="ch">${tm?`<span class="tm">${tm}</span>`:''}${b.casa?`<span class="ty">${esc(b.casa)}</span>`:''}</div>
+  return`<div class="bc" data-edit="${esc(b.id)}"><div class="bb"><div class="ch">${tm?`<span class="tm">${tm}</span>`:''}${b.casa?`<span class="ty">${esc(b.casa)}</span>`:''}${b.grupo?`<span class="tm">${b.tipo==='multipla'?'Múltipla':'Escada'}</span>`:''}${b.moeda&&b.moeda!=='BRL'?`<span class="tm">${esc(b.moeda)}</span>`:''}${multiA&&b.autor?`<span class="tm">👤 ${esc(b.autor)}</span>`:''}</div>
   <div class="ds"><span>${EMOJI[b.esp]||'🎲'}</span><span>${esc(b.ap)}</span></div>
   <div class="mt"><span>@${parseFloat(b.odd||0).toFixed(2)}</span><span>${fmtM(+b.stake||0)} R$</span>${x!==null&&b.res!=='VOID'?`<b class="${cls(x)}">${fmtS(x)}</b>`:''}</div></div>
   <button class="st ${stt[1]}" data-q="${esc(b.id)}" aria-label="Alterar resultado"><span>${stt[0]}</span></button></div>`;
@@ -275,6 +275,7 @@ function rApostas(){
   $('fp').textContent='Pendentes ('+bets.filter(pend).length+')';
   document.querySelectorAll('#fpanel [data-flt]').forEach(b=>b.classList.toggle('on',b.dataset.flt===flt));
   $('fcasa').innerHTML='<option value="">Todas as casas</option>'+casas.map(c=>`<option>${esc(c)}</option>`).join('');$('fcasa').value=fcasa;
+  multiA=new Set(bets.map(x=>x.autor).filter(Boolean)).size>1;
   const qq=$('q').value.trim().toLowerCase(),filtrado=qq||flt!=='all'||fcasa;
   const l=bets.filter(b=>b.dat&&(flt==='all'||(flt==='pend'?pend(b):b.res===flt))&&(!fcasa||b.casa===fcasa)&&(!qq||(b.ap||'').toLowerCase().includes(qq))),M={};
   const sk=stats(l),rs=v=>(v<0?'-':'')+'R$ '+fmtM(v);
