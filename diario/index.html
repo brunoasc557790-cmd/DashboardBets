@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d0f10">
+<meta name="theme-color" content="#08080a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>SuperOdds</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bodoni+Moda:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -188,6 +188,45 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,select,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulation}
 svg,canvas,.ib2,.av,.logo,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{touch-action:manipulation}
+
+/* ===== luxo: preto + ouro ===== */
+:root{--bg:#08080a;--side:#0c0c0f;--card:#101014;--inp:#0b0b0e;--bd:rgba(212,175,55,.14);--bd2:rgba(212,175,55,.26);--tx:#f6f1e6;--mu:#aaa493;--dim:#6d6a60;--au:#d4af37;--au2:#f3e2a9;--gold:linear-gradient(135deg,#f6e7b4 0%,#d4af37 52%,#9c7519 100%);--serif:'Bodoni Moda',Georgia,serif}
+body{background:radial-gradient(110% 48% at 50% -10%,rgba(212,175,55,.14),transparent 62%),#08080a}
+.tb{background:rgba(8,8,10,.82);border-bottom:1px solid rgba(212,175,55,.18)}
+.tb h1,.sheet h2,.brand,.sh,.cch b,.dd b,.dh b{font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+.hv,.mv{font-family:var(--serif);font-weight:600}
+#login h1{font-family:var(--serif);font-size:36px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.av{background:var(--gold);color:#241a02;box-shadow:0 0 0 2px rgba(212,175,55,.32)}
+.card,.bt{background:linear-gradient(180deg,rgba(255,236,170,.04),transparent 50%),var(--card);border:1px solid rgba(212,175,55,.17);box-shadow:0 1px 0 rgba(255,236,170,.07) inset,0 14px 34px -18px #000}
+.hero{background:radial-gradient(120% 95% at 50% 0%,rgba(212,175,55,.27),rgba(212,175,55,.05) 55%,transparent 80%),var(--card);border-color:rgba(212,175,55,.5);box-shadow:0 0 0 1px rgba(255,236,170,.08) inset,0 24px 54px -26px rgba(212,175,55,.55)}
+.kl{color:#b9ae92;letter-spacing:.14em}
+.ib2{background:var(--gold);color:#241a02;box-shadow:0 8px 20px -8px rgba(212,175,55,.7),0 1px 0 rgba(255,255,255,.55) inset}
+.hero .ib2{box-shadow:0 0 0 7px rgba(212,175,55,.13),0 12px 30px -8px rgba(212,175,55,.8),0 1px 0 rgba(255,255,255,.55) inset}
+.btn{background:var(--gold);color:#241a02;letter-spacing:.02em;box-shadow:0 12px 26px -12px rgba(212,175,55,.85),0 1px 0 rgba(255,255,255,.6) inset}
+.btn.q{background:var(--card);color:var(--tx);border:1px solid rgba(212,175,55,.32);box-shadow:none}
+.btn.d{background:none;color:var(--r);box-shadow:none}
+.fab{background:var(--gold);color:#241a02;box-shadow:0 16px 34px -8px rgba(212,175,55,.65),0 1px 0 rgba(255,255,255,.55) inset}
+.nb{grid-template-columns:repeat(5,1fr);background:rgba(8,8,10,.88);border-top:1px solid rgba(212,175,55,.22)}
+.ni{font-size:11px}.ni.on{color:var(--au2)}.ni.on::after{background:var(--gold);box-shadow:0 0 16px var(--au)}
+.fl button.on{border-color:rgba(212,175,55,.65);color:var(--au2);background:rgba(212,175,55,.1)}
+.cs,.sm{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.42);color:var(--au2)}
+.more,.rh a{color:var(--au2)}.more{border-color:rgba(212,175,55,.38)}
+input,select{background:#0b0b0e;border-color:rgba(212,175,55,.2)}
+input:focus,select:focus{border-color:var(--au);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.sheet{background:linear-gradient(180deg,#18171b,#0e0e11);border-top:1px solid rgba(212,175,55,.38)}
+.sheet::before{background:linear-gradient(90deg,transparent,var(--au),transparent);width:64px;height:3px}
+.dr{background:linear-gradient(180deg,#0f0f12,#09090b);border-right:1px solid rgba(212,175,55,.22)}
+.di.on{background:linear-gradient(90deg,rgba(212,175,55,.22),rgba(212,175,55,.02));color:var(--au2)}.di.on::before{background:var(--gold)}
+.di.dg{color:var(--r)}
+.logo{background:var(--gold);color:#241a02;font-family:var(--serif)}
+.uc{background:rgba(212,175,55,.06);border-color:rgba(212,175,55,.28)}.uc b{color:var(--au2)}
+.cd.t{border-color:var(--au);box-shadow:0 0 0 1px var(--au)}
+.sp.p{background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.42);color:var(--au2)}
+.s-p::before{background:rgba(212,175,55,.6)}
+.dnav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.dnav>button{width:46px;height:46px;border-radius:12px;border:1px solid rgba(212,175,55,.3);background:var(--card);font-size:22px;cursor:pointer;color:var(--au2)}
+.dd{flex:1;text-align:center;cursor:pointer}.dd b{display:block;font-size:21px}.dd span{font-size:13px;color:var(--mu)}
+#dpick{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 </style>
 </head>
 <body>
@@ -219,10 +258,20 @@ button{touch-action:manipulation}
     <div id="hist"></div>
   </section>
 
+  <section class="tab" id="t-dia">
+    <div class="dnav"><button data-dd="-1" aria-label="Dia anterior">‹</button><div class="dd" id="ddl"><b id="dl1"></b><span id="dl2"></span></div><button data-dd="1" aria-label="Próximo dia">›</button></div>
+    <input type="date" id="dpick">
+    <div class="card hero" id="dhero"></div>
+    <div class="kg" id="dkpis"></div>
+    <div class="sec"><div class="sh">Por casa</div><div class="card" id="dcasa"></div></div>
+    <div class="sec"><div class="sh">Operações do dia</div><div id="dlist"></div></div>
+  </section>
+
   <section class="tab" id="t-casas">
     <div id="ccards"></div>
     <div class="sec"><div class="sh">Gerenciar casas</div><div class="card"><div class="chips" id="cm"></div>
-      <div class="inl"><input id="newCasa" placeholder="Nova casa" autocomplete="off"><button class="btn" id="addCasaBtn">Add</button></div></div></div>
+      <div class="inl"><input id="newCasa" placeholder="Nova casa" autocomplete="off"><button class="btn" id="addCasaBtn">Add</button></div>
+      <button class="btn q" id="resetCasas" style="margin-top:12px">Usar lista padrão (9 casas)</button></div></div>
   </section>
 
   <section class="tab" id="t-lucros">
@@ -235,6 +284,7 @@ button{touch-action:manipulation}
   <nav class="nb">
     <button class="ni on" data-tab="dash"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button>
     <button class="ni" data-tab="apostas"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Apostas</button>
+    <button class="ni" data-tab="dia"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 9h16M8 13h2M12 13h2M8 17h2"/></svg>Dia</button>
     <button class="ni" data-tab="casas"><svg viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg>Casas</button>
     <button class="ni" data-tab="lucros"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Lucros</button>
   </nav>
@@ -246,11 +296,11 @@ button{touch-action:manipulation}
   <div>
     <div class="brand"><div class="logo">SO</div>SuperOdds</div>
     <div class="nl">Principal</div>
-    <button class="di" data-tab="dash">Dashboard</button><button class="di" data-tab="apostas">Apostas</button>
+    <button class="di" data-tab="dash">Dashboard</button><button class="di" data-tab="apostas">Apostas</button><button class="di" data-tab="dia">Resumo diário</button>
     <div class="nl">Gestão</div>
     <button class="di" data-tab="casas">Casas</button><button class="di" data-tab="lucros">Lucros</button>
     <div class="nl">Conta</div>
-    <button class="di" data-act="mes">Fechar mês</button><button class="di" data-act="install" id="install" hidden>Instalar app</button><button class="di" data-act="logout">Sair</button>
+    <button class="di" data-act="mes">Fechar mês</button><button class="di" data-act="backup">Exportar backup</button><button class="di" data-act="install" id="install" hidden>Instalar app</button><button class="di dg" data-act="wipe">Apagar todos os dados</button><button class="di" data-act="logout">Sair</button>
   </div>
   <div class="uc"><b>Conectado</b><span id="who"></span></div>
 </aside>
@@ -259,6 +309,12 @@ button{touch-action:manipulation}
   <h2 id="qTitle"></h2>
   <div class="qb"><button data-qres="GREEN">🟢 Ganha</button><button data-qres="RED">🔴 Perdida</button><button data-qres="VOID">⚪ Anulada</button><button data-qres="PENDENTE">⏳ Pendente</button></div>
   <button class="btn q" id="qEdit">Editar aposta</button>
+</div>
+<div class="sheet" id="wsheet" role="dialog" aria-modal="true">
+  <h2>Apagar todos os dados</h2><p class="hint" id="wPrev"></p>
+  <div class="f"><label for="wTxt">Digite APAGAR para confirmar</label><input id="wTxt" autocomplete="off" autocapitalize="characters"></div>
+  <button class="btn d" id="wBtn" style="margin-top:0">Apagar tudo e redefinir casas</button>
+  <button class="btn q" id="wBak" style="margin-top:8px">Exportar backup antes</button>
 </div>
 <div class="sheet" id="msheet" role="dialog" aria-modal="true">
   <h2>Fechar mês</h2><p class="hint" id="cmPrev"></p>
@@ -293,9 +349,10 @@ firebase.initializeApp(FIREBASE_CONFIG);
 const auth=firebase.auth(), db=firebase.firestore();
 try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
 
-const DEFAULT_CASAS=['Bet365','SuperBet','Betano','Betfair','BetEsporte','ApostaGanha','SportingBet','UXBet','SeuBet','Betfast','LanceDeSorte','BetSul','CassinoBet','4Play','Faz1Bet','Novibet','ApostaTudo','VaiDeBet','BravoBet','ApostaDeOuro','McGames','KTO','EstrelaBet','Outras'];
+const DEFAULT_CASAS=['Br365','Betou','99','Betaro','Velvet','Betaro + Velvet','Clones','Capita10','Bingo em Casa'];
+const _OLD_CASAS=['Bet365','SuperBet','Betano','Betfair','BetEsporte','ApostaGanha','SportingBet','UXBet','SeuBet','Betfast','LanceDeSorte','BetSul','CassinoBet','4Play','Faz1Bet','Novibet','ApostaTudo','VaiDeBet','BravoBet','ApostaDeOuro','McGames','KTO','EstrelaBet','Outras'];
 const EMOJI={Futebol:'⚽',Basquete:'🏀','Tênis':'🎾',MMA:'🥊','Vôlei':'🏐','E-sports':'🎮',Outros:'🎲'};
-const TT={dash:'Dashboard',apostas:'Apostas',casas:'Casas',lucros:'Lucros'};
+const TT={dash:'Dashboard',apostas:'Apostas',dia:'Resumo diário',casas:'Casas',lucros:'Lucros'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -314,7 +371,7 @@ const sum=l=>l.reduce((s,b)=>s+(luc(b)||0),0);
 const pill=v=>`<span class="pl ${cls(v)}">${sgn(v)}</span>`;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)};
 
-let uid=null,bets=[],casas=[...DEFAULT_CASAS],tab='dash',calM=hoje().slice(0,7),fday='',flt='all',fcasa='',nDays=14,multiA=false,editing=null,qId=null,fres='PENDENTE',unsubs=[],cL,cM;
+let uid=null,bets=[],casas=[...DEFAULT_CASAS],tab='dash',dday=hoje(),calM=hoje().slice(0,7),fday='',flt='all',fcasa='',nDays=14,multiA=false,editing=null,qId=null,fres='PENDENTE',unsubs=[],cL,cM;
 const active=()=>bets.filter(b=>!b.arquivo);
 const betsCol=()=>db.collection('users').doc(uid).collection('bets');
 const casasDoc=()=>db.collection('users').doc(uid).collection('settings').doc('casas');
@@ -348,7 +405,7 @@ function rDash(){
   const col=acc<0?'#ff4560':'#00e08a';$('cacc').textContent=fmtR(acc);$('cacc').className=cls(acc);
   if(window.Chart){cL&&cL.destroy();
     cL=new Chart($('cL'),{type:'line',data:{labels:pts.map((_,i)=>i),datasets:[{data:pts,borderColor:col,borderWidth:2.5,tension:.35,pointRadius:0,pointHoverRadius:5,fill:true,backgroundColor:c=>{const g=c.chart.ctx.createLinearGradient(0,0,0,c.chart.height);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');return g}}]},
-    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{displayColors:false,callbacks:{title:()=>'',label:c=>sgn(c.parsed.y)}}},scales:{x:{display:false},y:{grid:{color:'#232629'},border:{display:false},ticks:{color:'#98a3b3',font:{size:12},callback:v=>v+' R$',maxTicksLimit:5}}}}});}
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{displayColors:false,callbacks:{title:()=>'',label:c=>sgn(c.parsed.y)}}},scales:{x:{display:false},y:{grid:{color:'rgba(212,175,55,.13)'},border:{display:false},ticks:{color:'#98a3b3',font:{size:12},callback:v=>v+' R$',maxTicksLimit:5}}}}});}
   rCal();
   const rc=bets.filter(b=>b.dat).sort((a,b)=>b.dat.localeCompare(a.dat)||ts(b)-ts(a)).slice(0,5);
   $('rsub').textContent='Últimas '+rc.length+' operações por data';
@@ -384,6 +441,38 @@ function rApostas(){
   $('hist').innerHTML=(fday?`<div class="fl"><button class="on" data-clearday="1">Dia ${fday.slice(8)}/${fday.slice(5,7)} ✕</button></div>`:'')+(out||`<div class="empty">${filtrado?'Nenhuma aposta encontrada.':'Nenhuma aposta registrada.<br>Toque no <b>+</b> para registrar.'}</div>`);
 }
 
+// ── RESUMO DIÁRIO ──
+function rDia(){
+  const d=dday,dt=new Date(d+'T12:00:00'),h=hoje();
+  $('dl1').textContent=d===h?'Hoje':d===addDays(h,-1)?'Ontem':d===addDays(h,1)?'Amanhã':cap(dt.toLocaleDateString('pt-BR',{weekday:'long'}));
+  $('dl2').textContent=dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  const l=bets.filter(b=>b.dat===d).sort((a,b)=>ts(b)-ts(a)),s=stats(l);
+  $('dhero').innerHTML=`<div class="kl">Resultado do dia</div><div class="hv ${cls(s.tl)}">${sgn(s.tl)}</div><div class="ks">${l.length} aposta${l.length===1?'':'s'} · apostado ${fmtR(s.st)}</div>`;
+  const mx=Math.max(0,...l.map(b=>luc(b)||0));
+  const k=[['#','Apostas',l.length,s.res+' resolvidas'],['$','Total apostado',fmtR(s.st),''],['%','ROI do dia',s.st>0&&s.res?(s.roi>=0?'+':'')+s.roi.toFixed(1)+'%':'—',''],['✓','Taxa de acerto',s.g.length+s.r.length?s.ac.toFixed(0)+'%':'—',s.g.length+' G · '+s.r.length+' R'],['⏳','Pendentes',s.p.length,fmtR(s.ps)+' em risco'],['★','Maior ganho',mx>0?fmtR(mx):'—','']];
+  $('dkpis').innerHTML=k.map(([i,t,v,sub])=>`<div class="card mk"><div class="ib2">${i}</div><div class="kl">${t}</div><div class="mv">${v}</div>${sub?`<div class="ks">${sub}</div>`:''}</div>`).join('');
+  const by={};l.forEach(b=>(by[b.casa||'—']??=[]).push(b));
+  $('dcasa').innerHTML=Object.keys(by).length?Object.entries(by).map(([n,x])=>{const sx=stats(x);return`<div class="rw"><span class="nm">${esc(n)}<div class="ks">apostado ${fmtR(sx.st)}</div></span><span class="c">${x.length} ap.</span>${sx.res?pill(sum(x)):'<span class="pl n">—</span>'}</div>`}).join(''):'<div class="empty">Sem apostas neste dia.</div>';
+  $('dlist').innerHTML=l.length?l.map(betCard).join(''):'<div class="empty">Nenhuma aposta neste dia.<br>Toque no <b>+</b> para registrar.</div>';
+}
+$('ddl').onclick=()=>{$('dpick').value=dday;$('dpick').showPicker?$('dpick').showPicker():$('dpick').click()};
+$('dpick').onchange=e=>{if(e.target.value){dday=e.target.value;rDia()}};
+function backup(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bets,null,1)],{type:'application/json'}));
+  a.download='superodds-backup-'+hoje()+'.json';document.body.appendChild(a);a.click();a.remove();toast('✓ Backup baixado ('+bets.length+' apostas)');
+}
+$('wBak').onclick=()=>backup();
+$('wBtn').onclick=async()=>{
+  if($('wTxt').value.trim().toUpperCase()!=='APAGAR')return toast('⚠ Digite APAGAR para confirmar');
+  $('wBtn').disabled=true;
+  try{const docs=(await betsCol().get()).docs;
+    for(let i=0;i<docs.length;i+=400){const bt=db.batch();docs.slice(i,i+400).forEach(x=>bt.delete(x.ref));await bt.commit()}
+    await casasDoc().set({list:[...DEFAULT_CASAS]});casas=[...DEFAULT_CASAS];
+    closeSheets();toast('✓ '+docs.length+' apostas apagadas');
+  }catch(e){fbErr(e)}finally{$('wBtn').disabled=false}
+};
+$('resetCasas').onclick=()=>{if(confirm('Substituir a lista de casas pela lista padrão?'))saveCasas([...DEFAULT_CASAS])};
+
 // ── CASAS ──
 function rCasas(){
   multiA=false;
@@ -399,7 +488,7 @@ function rLucros(){
   $('mt').textContent='Lucro por mês · '+ano;
   const mv=MS.map((_,i)=>+res.filter(b=>{const d=new Date(b.dat+'T12:00:00');return d.getFullYear()===ano&&d.getMonth()===i}).reduce((a,b)=>a+(luc(b)||0),0).toFixed(2));
   if(window.Chart){cM&&cM.destroy();
-    cM=new Chart($('cM'),{type:'bar',data:{labels:MS,datasets:[{data:mv,backgroundColor:mv.map(v=>v>0?'#00e08a':v<0?'#ff4560':'#2d3135'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>sgn(c.parsed.y)}}},scales:{x:{grid:{display:false},ticks:{color:'#98a3b3',font:{size:12}}},y:{grid:{color:'#232629'},border:{display:false},ticks:{color:'#98a3b3',font:{size:12},callback:v=>v+' R$',maxTicksLimit:5},beginAtZero:true}}}});}
+    cM=new Chart($('cM'),{type:'bar',data:{labels:MS,datasets:[{data:mv,backgroundColor:mv.map(v=>v>0?'#00e08a':v<0?'#ff4560':'#2d3135'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>sgn(c.parsed.y)}}},scales:{x:{grid:{display:false},ticks:{color:'#98a3b3',font:{size:12}}},y:{grid:{color:'rgba(212,175,55,.13)'},border:{display:false},ticks:{color:'#98a3b3',font:{size:12},callback:v=>v+' R$',maxTicksLimit:5},beginAtZero:true}}}});}
   const g={};bets.forEach(b=>{if(b.dat)(g[b.dat]??=[]).push(b)});
   const ds=Object.keys(g).sort().reverse().slice(0,30);
   $('dias').innerHTML=ds.length?ds.map(d=>{const s=stats(g[d]),dt=new Date(d+'T12:00:00');
@@ -409,7 +498,7 @@ function rLucros(){
   $('pesp').innerHTML=es.length?es.map(([n,d])=>`<div class="rw"><span class="nm">${EMOJI[n]||'🎲'} ${esc(n)}</span><span class="c">${d.n} ap.</span>${pill(d.l)}</div>`).join(''):'<div class="empty">Sem dados</div>';
 }
 
-function render(){({dash:rDash,apostas:rApostas,casas:rCasas,lucros:rLucros})[tab]();buildCasas();$('ttl').textContent=TT[tab]}
+function render(){({dash:rDash,apostas:rApostas,dia:rDia,casas:rCasas,lucros:rLucros})[tab]();buildCasas();$('ttl').textContent=TT[tab]}
 function buildCasas(sel){const cur=sel??$('fCasa').value;$('fCasa').innerHTML='<option value="">Selecionar...</option>'+casas.map(c=>`<option>${esc(c)}</option>`).join('');$('fCasa').value=cur}
 function goTab(t){
   tab=t;
@@ -430,13 +519,13 @@ function openSheet(b){
   $('fAp').value=b?b.ap:'';$('fOdd').value=b?b.odd:'';$('fStake').value=b?b.stake:'';
   buildCasas(b?b.casa:(localStorage.getItem('so_casa')||''));
   $('fEsp').value=b?b.esp:(localStorage.getItem('so_esp')||'Futebol');
-  $('fDat').value=b?b.dat:hoje();setRes(b?(b.res||'PENDENTE'):'PENDENTE');
+  $('fDat').value=b?b.dat:(tab==='dia'?dday:hoje());setRes(b?(b.res||'PENDENTE'):'PENDENTE');
   $('del').hidden=!b;$('save').textContent=b?'Salvar alterações':'Registrar';$('novaBox').hidden=true;
   openEl('sheet');if(!b)setTimeout(()=>$('fAp').focus(),250);
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-menu],[data-act],[data-cm],[data-day],[data-gotoall],[data-clearday],[data-flt],[data-q],[data-edit],[data-qres],[data-delcasa],[data-more],#seg [data-r]');
+  const t=e.target.closest('[data-tab],[data-menu],[data-act],[data-dd],[data-cm],[data-day],[data-gotoall],[data-clearday],[data-flt],[data-q],[data-edit],[data-qres],[data-delcasa],[data-more],#seg [data-r]');
   if(!t)return;
   const D=t.dataset;
   if(D.tab){closeSheets();if(D.tab==='apostas')fday='';goTab(D.tab)}
@@ -446,9 +535,12 @@ document.addEventListener('click',e=>{
     if(!$('cmLabel').value){const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],n=new Date();$('cmLabel').value=MN[n.getMonth()]+' '+n.getFullYear()}
     openEl('msheet')}
   else if(D.act==='install'){if(ip){ip.prompt();ip.userChoice.then(()=>{ip=null;$('install').hidden=true})}}
+  else if(D.act==='backup')backup();
+  else if(D.act==='wipe'){$('wPrev').textContent=`${bets.length} apostas serão apagadas de forma permanente — também no painel do PC e no bot, porque usam o mesmo banco. As casas voltam para a lista padrão. Esta ação não tem como desfazer.`;$('wTxt').value='';openEl('wsheet')}
   else if(D.act==='logout'){if(confirm('Sair da conta?'))auth.signOut()}
   else if(D.cm!==undefined){calM=D.cm==='0'?hoje().slice(0,7):addMonth(calM,+D.cm);rCal()}
-  else if(D.day){fday=D.day;goTab('apostas')}
+  else if(D.dd){dday=addDays(dday,+D.dd);rDia()}
+  else if(D.day){dday=D.day;goTab('dia')}
   else if(D.gotoall){fday='';goTab('apostas')}
   else if(D.clearday){fday='';rApostas()}
   else if(D.flt){flt=D.flt;rApostas()}
