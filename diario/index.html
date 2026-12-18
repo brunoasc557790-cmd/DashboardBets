@@ -231,6 +231,7 @@ input:focus,select:focus{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,9
 .s-p::before{background:#525252}.s-g::before,.s-r::before{box-shadow:none}
 #kpis .mk:nth-child(4) .mv,#dkpis .mk:nth-child(1) .mv{color:#a78bfa}
 #cacc{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.nb{grid-template-columns:repeat(5,1fr)}.ni{font-size:11px}
 </style>
 </head>
 <body>
@@ -304,9 +305,9 @@ input:focus,select:focus{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,9
     <div class="nl">Gestão</div>
     <button class="di" data-tab="casas">Casas</button><button class="di" data-tab="lucros">Lucros</button>
     <div class="nl">Conta</div>
-    <button class="di" data-act="mes">Fechar mês</button><button class="di" data-act="backup">Exportar backup</button><button class="di" data-act="install" id="install" hidden>Instalar app</button><button class="di dg" data-act="wipe">Apagar todos os dados</button><button class="di" data-act="logout">Sair</button>
+    <button class="di" data-act="mes">Fechar mês</button><button class="di" data-act="backup">Exportar backup</button><button class="di" data-act="install" id="install" hidden>Instalar app</button><button class="di" data-act="refresh">Atualizar app</button><button class="di dg" data-act="wipe">Apagar todos os dados</button><button class="di" data-act="logout">Sair</button>
   </div>
-  <div class="uc"><b>Conectado</b><span id="who"></span></div>
+  <div class="uc"><b>Conectado</b><span id="who"></span><div class="ks" style="margin-top:6px">Versão <span id="ver"></span></div></div>
 </aside>
 
 <div class="sheet" id="qsheet" role="dialog" aria-modal="true">
@@ -375,6 +376,7 @@ const sum=l=>l.reduce((s,b)=>s+(luc(b)||0),0);
 const pill=v=>`<span class="pl ${cls(v)}">${sgn(v)}</span>`;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)};
 
+const VER='v18';
 let uid=null,bets=[],casas=[...DEFAULT_CASAS],tab='dash',dday=hoje(),calM=hoje().slice(0,7),fday='',flt='all',fcasa='',nDays=14,multiA=false,editing=null,qId=null,fres='PENDENTE',unsubs=[],cL,cM;
 const active=()=>bets.filter(b=>!b.arquivo);
 const betsCol=()=>db.collection('users').doc(uid).collection('bets');
@@ -540,6 +542,7 @@ document.addEventListener('click',e=>{
     openEl('msheet')}
   else if(D.act==='install'){if(ip){ip.prompt();ip.userChoice.then(()=>{ip=null;$('install').hidden=true})}}
   else if(D.act==='backup')backup();
+  else if(D.act==='refresh'){toast('Atualizando…');(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}location.reload()})()}
   else if(D.act==='wipe'){$('wPrev').textContent=`${bets.length} apostas serão apagadas de forma permanente${bets.some(b=>b.arquivo)?', incluindo o histórico de meses fechados':''} — também no painel do PC e no bot, porque usam o mesmo banco. As casas voltam para a lista padrão. Esta ação não tem como desfazer.`;$('wTxt').value='';openEl('wsheet')}
   else if(D.act==='logout'){if(confirm('Sair da conta?'))auth.signOut()}
   else if(D.cm!==undefined){calM=D.cm==='0'?hoje().slice(0,7):addMonth(calM,+D.cm);rCal()}
@@ -596,7 +599,7 @@ function listen(){
 }
 $('loginBtn').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(p).catch(()=>auth.signInWithRedirect(p))};
 auth.onAuthStateChanged(u=>{
-  if(u){uid=u.uid;$('who').textContent=u.email||u.displayName||'';
+  if(u){uid=u.uid;$('who').textContent=u.email||u.displayName||'';$('ver').textContent=VER;
     $('av').textContent=(u.displayName||u.email||'SO').split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'SO';
     $('login').hidden=true;$('app').hidden=false;listen()}
   else{unsubs.forEach(x=>x());unsubs=[];bets=[];$('app').hidden=true;$('login').hidden=false}
